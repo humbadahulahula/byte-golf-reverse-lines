@@ -3,5 +3,6 @@ const input = process.env.MAKEFUN_INPUT_DIR || "/input";
 const output = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 const name = readdirSync(input)[0];
 const text = readFileSync(input + "/" + name, "utf8");
-const lines = text === "" ? [] : text.replace(/\n$/, "").split("\n");
+const body = text.endsWith("\n") ? text.slice(0, -1) : text;
+const lines = text === "" ? [] : body.split("\n");
 writeFileSync(output + "/" + name.replace(/in$/, "out"), lines.map((line) => [...line].reverse().join("") + "\n").join(""));
